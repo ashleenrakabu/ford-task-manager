@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ford Task Manager</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><span class="brand-mark">F</span><div>Ford<small>Task Manager</small></div></div>
+  <nav id="nav" aria-label="Task views">
+    <button data-view="" class="active">All tasks <span class="count" id="c-all">0</span></button>
+    <button data-view="Pending">Pending <span class="count" id="c-Pending">0</span></button>
+    <button data-view="In Progress">In Progress <span class="count" id="c-InProgress">0</span></button>
+    <button data-view="Completed">Completed <span class="count" id="c-Completed">0</span></button>
+  </nav>
+  <a class="side-cta" href="#taskFormCard" id="sideNew">+ New task</a>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<main>
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <div class="title-wrap"><h1 id="viewTitle">All tasks</h1><p id="todayText"></p></div>
+  </header>
+
+  <section class="progress-card" aria-label="Overall progress">
+    <div><h2>Your progress</h2><p id="progText">Add a task to start tracking progress</p></div>
+    <div class="bar-wrap"><div class="bar"><div class="bar-fill" id="barFill"></div></div><strong id="progPct">0%</strong></div>
+  </section>
+
+  <section class="stats" aria-label="Dashboard">
+    <button class="stat total active" data-filter=""><i>📋</i><span>Total tasks</span><strong id="s-total">0</strong><em>Show all tasks</em></button>
+    <button class="stat pending" data-filter="Pending"><i>⏳</i><span>Pending</span><strong id="s-pending">0</strong><em id="s-prog">0 in progress</em></button>
+    <button class="stat done" data-filter="Completed"><i>✅</i><span>Completed</span><strong id="s-done">0</strong><em>View completed</em></button>
+    <button class="stat late" data-filter="overdue"><i>⚠️</i><span>Overdue</span><strong id="s-late">0</strong><em>Needs attention</em></button>
+  </section>
+
+  <section class="form-card" id="taskFormCard" aria-labelledby="formTitle">
+    <div class="form-head"><h2 id="formTitle">Create a new task</h2><span class="editing" id="editBadge" hidden>Editing</span></div>
+    <form id="taskForm" novalidate>
+      <label class="full">Task title *
+        <input id="title" maxlength="80" placeholder="e.g. Prepare the monthly report" autocomplete="off">
+        <span class="err" id="titleErr"></span>
+      </label>
+      <label class="full">Description
+        <textarea id="desc" rows="3" maxlength="500" placeholder="Add any details about this task"></textarea>
+      </label>
+      <label>Due date *
+        <input type="date" id="due">
+        <span class="err" id="dueErr"></span>
+      </label>
+      <label>Priority
+        <select id="priority"><option>Low</option><option selected>Medium</option><option>High</option></select>
+      </label>
+      <label>Category
+        <select id="category"><option>Work</option><option>Personal</option><option>School</option></select>
+      </label>
+      <label>Status
+        <select id="status"><option>Pending</option><option>In Progress</option><option>Completed</option></select>
+      </label>
+      <div class="actions full">
+        <button type="button" class="btn" id="cancelEdit" hidden>Cancel edit</button>
+        <button type="reset" class="btn" id="resetBtn">Clear</button>
+        <button type="submit" class="btn primary" id="saveBtn">Add task</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="toolbar" aria-label="Search, filter and sort">
+    <input type="search" id="search" placeholder="Search tasks by title" aria-label="Search by title">
+    <select id="fStatus" aria-label="Filter by status">
+      <option value="">All statuses</option><option>Pending</option><option>In Progress</option><option>Completed</option>
+    </select>
+    <select id="fPriority" aria-label="Filter by priority">
+      <option value="">All priorities</option><option>High</option><option>Medium</option><option>Low</option>
+    </select>
+    <select id="sort" aria-label="Sort by due date">
+      <option value="asc">Due date: earliest first</option><option value="desc">Due date: latest first</option>
+    </select>
+  </section>
+
+  <section id="list" class="list" aria-live="polite"></section>
+  <div id="empty" class="empty" hidden></div>
+</main>
+
+<dialog id="viewDlg"><div id="viewBody"></div><div class="actions"><button class="btn" data-close>Close</button></div></dialog>
+
+<dialog id="delDlg">
+  <h2>Delete this task?</h2>
+  <p id="delText"></p>
+  <div class="actions">
+    <button class="btn" data-close>Keep task</button>
+    <button class="btn danger" id="confirmDel">Delete task</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
