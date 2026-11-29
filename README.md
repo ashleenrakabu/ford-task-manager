@@ -29,6 +29,9 @@ A simple task management app built with HTML, CSS and JavaScript
 ## Author
 Ashleen Rakabu
 
+## Live Demo
+https://ashleenrakabu.github.io/ford-task-manager/
+
 
 
 
