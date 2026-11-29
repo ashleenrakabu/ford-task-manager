@@ -18,7 +18,7 @@ A simple task management app built with HTML, CSS and JavaScript
 ## Technologies Used
 - HTML
 - CSS 
-- JAVAScript
+- JavaScript
 
 ## How to Use
 1. Fill in the task title and due date (both are required).
